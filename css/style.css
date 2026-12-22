@@ -320,3 +320,11 @@ p{margin:0 0 14px;color:#39534a}
   .process-grid,.footer-grid{grid-template-columns:1fr}
   .brand .b-name{font-size:.92rem}
 }
+
+
+/* language switch */
+.lang-switch{display:flex;align-items:center;gap:2px;font-weight:800;font-size:.85rem;margin-left:6px}
+.lang-switch a{padding:7px 11px;border-radius:999px;color:#24473a}
+.lang-switch a:hover{background:#e9f6ef;color:var(--green)}
+.lang-switch a.active{background:var(--grad);color:#fff}
+.lang-switch span{color:#9db8ab}

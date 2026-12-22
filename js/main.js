@@ -4,6 +4,23 @@
     el.textContent = new Date().getFullYear();
   });
 
+  var LANG = (document.documentElement.lang || 'pt').indexOf('en') === 0 ? 'en' : 'pt';
+  var TXT = {
+    pt: {
+      shown: function (n) { return n + ' produto(s) apresentado(s)'; },
+      subscribed: function (e) { return 'Obrigado! Subscrição registada para ' + e + '.'; },
+      invalidEmail: 'Por favor introduza um email válido.',
+      name: 'Nome', company: 'Empresa', phone: 'Telefone', area: 'Área', message: 'Mensagem'
+    },
+    en: {
+      shown: function (n) { return n + ' product(s) shown'; },
+      subscribed: function (e) { return 'Thank you! Subscribed ' + e + '.'; },
+      invalidEmail: 'Please enter a valid email.',
+      name: 'Name', company: 'Company', phone: 'Phone', area: 'Area', message: 'Message'
+    }
+  };
+  var T = TXT[LANG];
+
   // sticky header shadow
   var header = document.querySelector('.site-header');
   function onScroll() {
@@ -78,7 +95,7 @@
         if (show) visible++;
       });
       var counter = document.getElementById('reagent-count');
-      if (counter) counter.textContent = visible + ' produto(s) apresentado(s)';
+      if (counter) counter.textContent = T.shown(visible);
     });
   }
 
@@ -94,8 +111,8 @@
       var assunto = document.getElementById('f-assunto').value;
       var msg = document.getElementById('f-mensagem').value.trim();
       var subject = encodeURIComponent('Website Kl Medical — ' + assunto + (nome ? ' (' + nome + ')' : ''));
-      var bodyText = 'Nome: ' + nome + '\nEmpresa: ' + empresa + '\nEmail: ' + email +
-        '\nTelefone: ' + tel + '\nÁrea: ' + assunto + '\n\nMensagem:\n' + msg;
+      var bodyText = T.name + ': ' + nome + '\n' + T.company + ': ' + empresa + '\nEmail: ' + email +
+        '\n' + T.phone + ': ' + tel + '\n' + T.area + ': ' + assunto + '\n\n' + T.message + ':\n' + msg;
       var note = document.getElementById('form-note');
       if (note) note.classList.add('show');
       window.location.href = 'mailto:geral@klmedical.co.mz?subject=' + subject +
@@ -111,8 +128,8 @@
       var msg = document.querySelector('.news-msg');
       if (msg) {
         msg.textContent = input.value.trim()
-          ? 'Obrigado! Subscrição registada para ' + input.value.trim() + '.'
-          : 'Por favor introduza um email válido.';
+          ? T.subscribed(input.value.trim())
+          : T.invalidEmail;
         msg.classList.add('show');
       }
       input.value = '';
