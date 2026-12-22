@@ -110,7 +110,7 @@
       var tel = document.getElementById('f-telefone').value.trim();
       var assunto = document.getElementById('f-assunto').value;
       var msg = document.getElementById('f-mensagem').value.trim();
-      var subject = encodeURIComponent('Website Kl Medical — ' + assunto + (nome ? ' (' + nome + ')' : ''));
+      var subject = encodeURIComponent('Website KL Medical — ' + assunto + (nome ? ' (' + nome + ')' : ''));
       var bodyText = T.name + ': ' + nome + '\n' + T.company + ': ' + empresa + '\nEmail: ' + email +
         '\n' + T.phone + ': ' + tel + '\n' + T.area + ': ' + assunto + '\n\n' + T.message + ':\n' + msg;
       var note = document.getElementById('form-note');
