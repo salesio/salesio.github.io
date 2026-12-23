@@ -328,3 +328,5 @@ p{margin:0 0 14px;color:#39534a}
 .lang-switch a:hover{background:#e9f6ef;color:var(--green)}
 .lang-switch a.active{background:var(--grad);color:#fff}
 .lang-switch span{color:#9db8ab}
+.lang-switch a{display:inline-flex;align-items:center;gap:6px}
+.lang-switch .flag{width:18px;height:12px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.18);flex:none}
